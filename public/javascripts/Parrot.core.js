@@ -144,7 +144,9 @@
         typeSpeed: 0,
         loop: true,
       });
-      statusImage.src = "/images/paused.svg";
+      statusImage.src = "/images/start.svg";
+      controlButton.setAttribute("status", "paused");
+      eParrot.prototype.temp["recognizing"] = false;
     });
     speechSynthesis.speak(synUtterance);
   };
@@ -303,7 +305,9 @@
       });
       for (var i = e.resultIndex; i < e.results.length; ++i) {
         if (e.results[i].isFinal) {
-          eParrot.prototype.gTranslator(event.results[i][0].transcript);
+          eParrot.prototype.gTranslator(e.results[i][0].transcript);
+          // Stop recognition after getting final result
+          r.stop();
         } else {
           eParrot.prototype.gTranslator(e.results[i][0].transcript);
         }
